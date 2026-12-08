@@ -1,4 +1,0 @@
-# load this first
-zsh-users/zsh-completions
-
-zdharma-continuum/fast-syntax-highlighting kind:defer

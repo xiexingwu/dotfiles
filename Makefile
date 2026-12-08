@@ -1,3 +1,5 @@
+bootstrap:
+	bash ./scripts/bootstrap.sh
 
 check_home:
 	bash ./scripts/check_home.sh

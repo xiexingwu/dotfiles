@@ -1,0 +1,81 @@
+#!/bin/bash
+# Install the tools this config relies on. Safe to re-run: installed tools are skipped.
+#   macOS:  Homebrew + Brewfile
+#   Fedora: packages-fedora.txt, each tool from dnf, else cargo, else COPR
+# Toolchains (rustup, uv, zvm) use their own installers on both, with PATH edits
+# turned off where the installer allows it: zsh/.zshenv already sets PATH.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+has() { command -v "$1" >/dev/null 2>&1; }
+step() { printf '\n==> %s\n' "$*"; }
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$HOME/.zvm/bin:$PATH"
+
+install_toolchains() {
+  step "toolchains"
+  has rustup || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+  has uv || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+  has zvm || curl -fsSL https://www.zvm.app/install.sh | bash
+}
+
+macos() {
+  if ! has brew; then
+    step "Homebrew"
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  fi
+  step "brew bundle"
+  brew bundle --file=Brewfile
+  install_toolchains
+}
+
+fedora() {
+  # command dnf-package cargo-crate copr-repo, comments and blanks dropped
+  local table
+  table=$(grep -Ev '^\s*(#|$)' packages-fedora.txt)
+  missing() { echo "$table" | while read -r cmd _; do [[ -n $cmd ]] && ! has "$cmd" && echo "$cmd"; done; }
+  field() { echo "$table" | awk -v c="$1" -v f="$2" '$1 == c && $f != "-" { print $f }'; }
+
+  step "dnf"
+  local pkgs
+  pkgs=$(for c in $(missing); do field "$c" 2; done)
+  # --skip-unavailable: a package Fedora doesn't ship falls through to cargo/COPR
+  [[ -n $pkgs ]] && sudo dnf install -y --skip-unavailable $pkgs
+
+  install_toolchains
+
+  step "cargo"
+  for c in $(missing); do
+    crate=$(field "$c" 3)
+    [[ -n $crate ]] && cargo install --locked "$crate"
+  done
+
+  step "COPR"
+  for c in $(missing); do
+    repo=$(field "$c" 4)
+    [[ -n $repo ]] && sudo dnf copr enable -y "$repo" && sudo dnf install -y "$(field "$c" 2)"
+  done
+
+  local left
+  left=$(missing | tr '\n' ' ')
+  [[ -n $left ]] && echo "!! not installed, do these by hand: $left"
+}
+
+case "$(uname -s)" in
+  Darwin) macos ;;
+  Linux)
+    if has dnf; then fedora; else echo "only macOS and Fedora are supported" >&2; exit 1; fi ;;
+esac
+
+# Installers that ignore "don't touch PATH" write to files zsh no longer reads.
+for f in ~/.zshrc ~/.zprofile ~/.profile ~/.bash_profile; do
+  [[ -e $f ]] && echo "!! $f exists; zsh reads ~/.config/zsh instead. Move anything needed into zsh/.zshenv, then delete it."
+done
+
+cat <<'EOF'
+
+Next:
+  make push_home    # ~/.zshenv, git and ssh config, ...
+  install Rex from its website (manual download)
+  open a new terminal: antidote and the zsh plugins install on first start
+EOF

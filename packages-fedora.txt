@@ -1,0 +1,24 @@
+# Fedora packages for `make bootstrap` (scripts/bootstrap.sh). macOS: Brewfile.
+# Each tool is installed from the first source that has it: dnf, then cargo, then COPR.
+# "-" means that source doesn't offer it. A tool none of them have is reported at the end.
+#
+# command      dnf package       cargo crate       COPR repo
+zsh            zsh               -                 -
+git            git               -                 -
+gcc            gcc               -                 -
+make           make              -                 -
+nvim           neovim            -                 -
+tree-sitter    tree-sitter-cli   tree-sitter-cli   -
+starship       starship          starship          atim/starship
+zoxide         zoxide            zoxide            -
+eza            eza               eza               -
+fzf            fzf               -                 -
+rg             ripgrep           ripgrep           -
+fd             fd-find           fd-find           -
+bat            bat               bat               -
+delta          git-delta         git-delta         -
+lazygit        lazygit           -                 atim/lazygit
+jq             jq                -                 -
+gh             gh                -                 -
+zk             zk                -                 -
+pnpm           pnpm              -                 -

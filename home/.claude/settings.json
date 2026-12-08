@@ -6,7 +6,8 @@
   },
   "model": "opus",
   "enabledPlugins": {
-    "superpowers@claude-plugins-official": true
+    "superpowers@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {},
   "autoCompactWindow": 200000,
@@ -14,5 +15,5 @@
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "editorMode": "normal",
-  "preferredNotifChannel": "ghostty"
+  "preferredNotifChannel": "terminal_bell"
 }

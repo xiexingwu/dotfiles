@@ -1,0 +1,6 @@
+# machine-specific settings and secrets
+local.zsh
+# written to $ZDOTDIR by macOS Terminal.app and zcompile
+.zsh_sessions/
+.zsh_history
+*.zwc

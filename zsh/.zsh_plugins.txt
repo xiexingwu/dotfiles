@@ -1,0 +1,9 @@
+# Oh My Zsh libs. use-omz first: sets $ZSH and the cache dir, and runs compinit before
+# the first prompt, so compdef calls from any plugin (and zoxide) still register.
+getantidote/use-omz
+ohmyzsh/ohmyzsh path:lib/completion.zsh
+ohmyzsh/ohmyzsh path:lib/directories.zsh
+ohmyzsh/ohmyzsh path:lib/key-bindings.zsh
+
+zsh-users/zsh-completions
+zdharma-continuum/fast-syntax-highlighting kind:defer
