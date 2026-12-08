@@ -47,7 +47,7 @@ return {
     -- { "<leader>gL",       function() Snacks.picker.git_log_line() end,                                                 desc = "[G]it Log ([L]ine)" },
     -- { "<leader>gs",       function() Snacks.picker.git_status() end,                                                   desc = "[G]it [S]tatus" },
     -- { "<leader>gS",       function() Snacks.picker.git_stash() end,                                                    desc = "[G]it [S]tash" },
-    -- { "<leader>gf",       function() Snacks.picker.git_log_file() end,                                                 desc = "[G]it Log ([F]ile)" },
+    { "<leader>gf",       function() Snacks.picker.git_log_file() end,                                                 desc = "[G]it Log ([F]ile)" },
 
     -- Search
     { "<leader>sl",       function() Snacks.picker.lines() end,                                                        desc = "[S]earch lines [\\N]" },

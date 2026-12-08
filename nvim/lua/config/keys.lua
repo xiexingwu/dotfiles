@@ -25,6 +25,11 @@ vim.keymap.set("n", "<C-q>", vim.cmd.quit, { desc = "Quit window" })
 vim.keymap.set("n", "<leader>bo", ":%bd|e#<CR>", { desc = "Keep This [B]uffer [O]nly" })
 vim.keymap.set("n", "<Tab>", "gt", { desc = "Next Tab" })
 vim.keymap.set("n", "<S-Tab>", "gT", { desc = "Alternate Tab" })
+-- In a terminal Ctrl-I and <Tab> are the same byte, and Nvim only tells them apart when
+-- <C-i> has a mapping of its own -- without this one the <Tab> map above swallows Ctrl-I
+-- and runs `gt` instead of jumping forward in the jumplist. Needs a terminal that speaks
+-- the kitty keyboard protocol (Rex, Kitty, Ghostty, WezTerm do; Terminal.app does not).
+vim.keymap.set("n", "<C-i>", "<C-i>", { desc = "Jump forward (jumplist)" })
 vim.keymap.set("n", "<C-W>\\", "<C-W>^", { desc = "Split [Alternate]" })
 vim.keymap.set("n", "<C-W>gt", "<C-W>T", { desc = "Split -> [T]ab" })
 pcall(vim.keymap.del, "n", "<C-W><C-D>") -- pcall: already gone when config is reloaded
@@ -57,6 +62,7 @@ end, { desc = "[R]eload config" })
 
 -- LSP: `gr` prefix (built-in grn rename, gra action; pickers for the rest in snacks/init.lua),
 -- `gq` format (conform formatexpr, coding.lua), ]d [d <C-W>d diagnostics (built-in)
+vim.keymap.set("n", "grf", function() require("conform").format() end, { desc = "[F]ormat file" })
 vim.keymap.set("n", "<space>ll", vim.diagnostic.setloclist, { desc = "LSP diagnostic [L]oclist" })
 
 -- term/multiplexer integration
@@ -73,26 +79,18 @@ local function navigate(dir)
     local win = vim.api.nvim_get_current_win()
     vim.cmd.wincmd(dir)
 
-    -- Then try to change zellij pane
-    local pane = vim.env.ZELLIJ
-    local pane_dir = nav[dir]
-    local action = "move-focus"
-    -- if pane_dir == "Left" or pane_dir == "Right" then
-    --   action = "move-focus-or-tab"
-    -- end
-    if pane and win == vim.api.nvim_get_current_win() then
-      vim.system(
-        { "zellij", "action", action, pane_dir },
-        { text = true },
-        function(p)
-          if p.code ~= 0 then
-            vim.notify(
-              "Failed to move to pane " .. pane_dir .. "\n" .. p.stderr,
-              vim.log.levels.ERROR,
-              { title = "Zellij" }
-            )
-          end
-        end)
+    if win ~= vim.api.nvim_get_current_win() then return end
+
+    -- At nvim's edge, try to change Rex block
+    if vim.env.REX_SESSION then
+      local rex_dir = ({ h = "left", j = "down", k = "up", l = "right" })[dir]
+      -- `navigate` is defined in rex/init.lua
+      vim.system({ "rex", "do", "-s", vim.env.REX_SESSION, "navigate", "direction=" .. rex_dir }, { text = true }, function(p)
+        if p.code ~= 0 then
+          vim.notify("Failed to move to block " .. rex_dir .. "\n" .. p.stderr, vim.log.levels.ERROR, { title = "Rex" })
+        end
+      end)
+      return
     end
   end
 end

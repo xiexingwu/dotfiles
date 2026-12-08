@@ -15,4 +15,22 @@ return {
       { "<leader>mp", "<Cmd>MdRender pager<CR>",       desc = "Markdown: [P]ager" },
     },
   },
+
+  -- Zigdown: render markdown into a terminal preview pane (re-renders on save).
+  -- The build also compiles the `zigdown` CLI and links it into ~/.local/bin,
+  -- so `:Lazy update` keeps the plugin and the CLI on the same version.
+  {
+    "jacobcrabill/zigdown",
+    build = {
+      "zig build zigdown-lua -Dlua -Doptimize=ReleaseFast",
+      'zig build -Doptimize=ReleaseSafe && mkdir -p ~/.local/bin && ln -sf "$PWD/zig-out/bin/zigdown" ~/.local/bin/zigdown',
+    },
+    cmd = { "Zigdown", "ZigdownCancel", "ZigdownFormat", "ZigdownRebuild" },
+    opts = { format_width = 100 },
+    -- stylua: ignore
+    keys = {
+      { "<leader>mz", "<Cmd>Zigdown<CR>",       ft = "markdown", desc = "Markdown: [Z]igdown preview" },
+      { "<leader>mZ", "<Cmd>ZigdownCancel<CR>", ft = "markdown", desc = "Markdown: stop [Z]igdown auto-render" },
+    },
+  },
 }

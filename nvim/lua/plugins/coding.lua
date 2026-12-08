@@ -12,6 +12,12 @@ return {
       default_format_opts = {
         lsp_format = "fallback",
       },
+      -- only rust formats on write; everything else is manual (`grf` / `gq`)
+      format_on_save = function(bufnr)
+        if vim.bo[bufnr].filetype == "rust" then
+          return { timeout_ms = 500 }
+        end
+      end,
     }
   },
 

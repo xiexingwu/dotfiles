@@ -5,6 +5,7 @@ local g_clues = {
   { mode = 'n', keys = 'grn', desc = 'Re[N]ame' },
   { mode = 'n', keys = 'gra', desc = 'Code [A]ction' },
   { mode = 'x', keys = 'gra', desc = 'Code [A]ction' },
+  { mode = 'n', keys = 'grf', desc = '[F]ormat file' },
   { mode = 'n', keys = 'gq', desc = 'Format (conform)' },
   { mode = 'n', keys = 'gw', desc = 'Wrap text' },
   { mode = 'n', keys = 'gf', desc = 'Go to [F]ile (Cursor)' },
