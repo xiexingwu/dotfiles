@@ -39,7 +39,7 @@ run = ['move-node-to-workspace work2']
 if.app-name-regex-substring = '^(wechat|discord|messages|thunderbird)$'
 run = ['move-node-to-workspace chat']
 [[on-window-detected]]
-if.app-name-regex-substring = '^(arc|ghostty)$'
+if.app-name-regex-substring = '^(arc)$'
 run = ['move-node-to-workspace personal']
 
 # forced workspace assignment
@@ -64,7 +64,6 @@ alt-j = 'focus down --ignore-floating --boundaries all-monitors-outer-frame --bo
 alt-k = 'focus up --ignore-floating --boundaries all-monitors-outer-frame --boundaries-action stop'
 alt-l = 'focus right --ignore-floating --boundaries all-monitors-outer-frame --boundaries-action stop'
 alt-f = 'layout floating tiling' # toggle floating
-alt-enter = 'fullscreen'
 
 ### Workspace
 ctrl-alt-h = 'workspace --wrap-around prev'

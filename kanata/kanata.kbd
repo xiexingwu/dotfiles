@@ -95,7 +95,7 @@
 )
 
 ;; enter via @met: kill macOS Cmd-H (Hide) everywhere. Sends a bare F19 instead,
-;; which ghostty turns back into Super h for zellij pane focus.
+;; which nothing is bound to.
 (deflayermap (met)
   h (unmod f19)
   _ _
