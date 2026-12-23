@@ -82,10 +82,11 @@ local function navigate(dir)
     if win ~= vim.api.nvim_get_current_win() then return end
 
     -- At nvim's edge, try to change Rex block
-    if vim.env.REX_SESSION then
+    -- Rex sets REX_BLOCK/REX_SERVER (not REX_SESSION); `rex do` finds the session itself.
+    if vim.env.REX_BLOCK then
       local rex_dir = ({ h = "left", j = "down", k = "up", l = "right" })[dir]
       -- `navigate` is defined in rex/init.lua
-      vim.system({ "rex", "do", "-s", vim.env.REX_SESSION, "navigate", "direction=" .. rex_dir }, { text = true }, function(p)
+      vim.system({ "rex", "do", "navigate", "direction=" .. rex_dir }, { text = true }, function(p)
         if p.code ~= 0 then
           vim.notify("Failed to move to block " .. rex_dir .. "\n" .. p.stderr, vim.log.levels.ERROR, { title = "Rex" })
         end

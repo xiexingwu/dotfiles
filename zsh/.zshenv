@@ -3,6 +3,10 @@
 # Fedora's terminals don't start login shells) or .zshrc (interactive only).
 # ~/.zshenv just sets ZDOTDIR to this directory and sources this file.
 
+# Debian/Ubuntu's /etc/zsh/zshrc runs compinit before our .zshrc, dumping
+# .zcompdump into this repo; use-omz runs compinit itself.
+skip_global_compinit=1
+
 export EDITOR=nvim
 export ZK_NOTEBOOK_DIR=$HOME/zk-notes
 export ZVM_INSTALL=$HOME/.zvm/self
@@ -30,6 +34,7 @@ _zsh_user_path() {
   path=(
     $HOME/.local/bin(N-/)
     $HOME/.cargo/bin(N-/)
+    ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/opt/rustup/bin}(N-/) # brew's rustup is keg-only
     $PNPM_HOME(N-/)
     ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/bin}(N-/)
     ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/sbin}(N-/)
