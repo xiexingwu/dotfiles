@@ -1,0 +1,138 @@
+# Layout: three workspaces
+#   chat - primary monitor
+#   dev  - secondary monitor (falls back to primary)
+#   ref  - secondary monitor (falls back to primary)
+
+start-at-login = true
+after-login-command = []
+after-startup-command = ['exec-and-forget borders']
+
+accordion-padding = 30
+default-root-container-layout = 'accordion' # or tiles
+default-root-container-orientation = 'auto' # horizontal/vertical for wide/tall displays
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+gaps.inner = { horizontal = 0, vertical = 0 }
+gaps.outer = { top = 3, bottom = 3, left = 3, right = 3 }
+
+# --- Workspaces to monitors ---------------------------------------------------
+# 'main' is the primary monitor (System Settings > Displays). First match wins.
+[workspace-to-monitor-force-assignment]
+chat = 'main'
+dev = ['secondary', 'main']
+ref = ['secondary', 'main']
+
+# --- Floating apps ------------------------------------------------------------
+[[on-window-detected]]
+if.app-name-regex-substring = '^(wechat|messages)$'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-name-regex-substring = '^(notes|1password|finder|karabiner-elements|bazecor|calendar|activity monitor|QuickTime Player|Docker|Proton Mail Bridge)$'
+run = 'layout floating'
+[[on-window-detected]]
+if.app-name-regex-substring = '^(steam|factorio)$'
+run = 'layout floating'
+
+# --- Default workspace per app ------------------------------------------------
+[[on-window-detected]]
+if.app-name-regex-substring = '^(slack|outlook|wechat|discord|messages|thunderbird)$'
+run = 'move-node-to-workspace chat'
+[[on-window-detected]]
+if.app-name-regex-substring = '^(arc)$'
+run = 'move-node-to-workspace ref'
+
+# --- Main bindings ------------------------------------------------------------
+[mode.main.binding]
+alt-semicolon = 'mode node'
+ctrl-alt-semicolon = 'mode workspace'
+cmd-shift-semicolon = 'mode service'
+
+## Disable macOS "Hide application"
+cmd-h = []
+
+## Focus window
+alt-h = 'focus left --ignore-floating --boundaries all-monitors-outer-frame --boundaries-action stop'
+alt-j = 'focus down --ignore-floating --boundaries all-monitors-outer-frame --boundaries-action stop'
+alt-k = 'focus up --ignore-floating --boundaries all-monitors-outer-frame --boundaries-action stop'
+alt-l = 'focus right --ignore-floating --boundaries all-monitors-outer-frame --boundaries-action stop'
+alt-f = 'layout floating tiling' # toggle floating
+
+## Switch workspace
+ctrl-alt-h = 'workspace --wrap-around prev'
+ctrl-alt-l = 'workspace --wrap-around next'
+ctrl-alt-1 = 'workspace chat'
+ctrl-alt-2 = 'workspace dev'
+ctrl-alt-3 = 'workspace ref'
+
+## Move window within workspace
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+## Move window to monitor
+ctrl-alt-left = ['move-node-to-monitor prev --wrap-around', 'focus-monitor prev --wrap-around']
+ctrl-alt-right = ['move-node-to-monitor next --wrap-around', 'focus-monitor next --wrap-around']
+
+## Move window to prev/next workspace (follow)
+ctrl-alt-shift-h = 'move-node-to-workspace prev --wrap-around --focus-follows-window'
+ctrl-alt-shift-l = 'move-node-to-workspace next --wrap-around --focus-follows-window'
+
+## Focus monitor
+cmd-alt-h = 'focus-monitor --wrap-around prev'
+cmd-alt-l = 'focus-monitor --wrap-around next'
+
+## Toggle workspace layout
+ctrl-alt-enter = 'layout tiles accordion horizontal'
+
+# --- Node mode (alt-;) --------------------------------------------------------
+[mode.node.binding]
+esc = 'mode main'
+f = ['layout floating tiling', 'mode main'] # toggle floating
+
+## send window to workspace
+c = ['move-node-to-workspace chat', 'mode main']
+d = ['move-node-to-workspace dev', 'mode main']
+e = ['move-node-to-workspace ref', 'mode main']
+
+shift-h = ['join-with left', 'mode main']
+shift-j = ['join-with down', 'mode main']
+shift-k = ['join-with up', 'mode main']
+shift-l = ['join-with right', 'mode main']
+
+r = 'mode _node' # resize
+
+[mode._node.binding]
+esc = 'mode main'
+minus = 'resize smart -50'
+equal = 'resize smart +50'
+0 = ['balance-sizes', 'mode main']
+
+# --- Workspace mode (ctrl-alt-;) ----------------------------------------------
+[mode.workspace.binding]
+esc = 'mode main'
+
+## focus workspace
+1 = ['workspace chat', 'mode main']
+2 = ['workspace dev', 'mode main']
+3 = ['workspace ref', 'mode main']
+
+## send workspace's window to another monitor
+h = ['move-node-to-monitor prev --wrap-around', 'focus-monitor prev --wrap-around', 'mode main']
+l = ['move-node-to-monitor next --wrap-around', 'focus-monitor next --wrap-around', 'mode main']
+
+## focus monitor
+q = 'focus-monitor 1'
+w = 'focus-monitor 2'
+e = 'focus-monitor 3'
+0 = 'focus-monitor main'
+
+## layout
+enter = ['layout tiles accordion horizontal', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+
+# --- Service mode (cmd-shift-;) -----------------------------------------------
+[mode.service.binding]
+esc = 'mode main'
+r = ['reload-config', 'mode main']
+t = ['enable toggle', 'mode main']

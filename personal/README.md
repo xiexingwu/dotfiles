@@ -3,7 +3,7 @@ apps. Left out of the checkout on work machines.
 
 | Path | What |
 |---|---|
-| `config/` | Whole app configs (aerospace, borders, kanata, linearmouse, and gh's `config.yml`), symlinked into `~/.config` by `setup.sh` |
+| `config/` | Whole app configs (kanata, linearmouse, and gh's `config.yml`), symlinked into `~/.config` by `setup.sh` |
 | `home/` | Files symlinked into `$HOME`: SSH config and public keys, the Proton Pass agent, Claude Code settings |
 | `nvim/lazy-lock.json` | Plugin versions on personal machines |
 | `git/config` | Personal git identity; GitHub over SSH (`https://github.com/` URLs are rewritten to the `github` SSH host) |

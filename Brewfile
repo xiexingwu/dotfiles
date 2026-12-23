@@ -20,3 +20,9 @@ brew "zk"
 brew "pnpm@10", link: true # keg-only; link so `pnpm` is on PATH
 
 cask "claude-code@latest"
+
+# macOS window management (aerospace starts borders)
+tap "nikitabobko/tap"
+tap "felixkratz/formulae"
+cask "nikitabobko/tap/aerospace"
+brew "felixkratz/formulae/borders"

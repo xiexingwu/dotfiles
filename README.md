@@ -6,7 +6,7 @@ The repo has three sources of config:
 
 | Source | Where | On which machines |
 |---|---|---|
-| **core** | `zsh/`, `nvim/`, `rex/`, `git/`, `starship.toml`, `home/`, `scripts/` | every machine |
+| **core** | `zsh/`, `nvim/`, `rex/`, `git/`, `aerospace/`, `borders/`, `starship.toml`, `home/`, `scripts/` | every machine |
 | **personal** | `personal/` | personal machines only |
 | **work** | `work/`: a separate work repo, cloned into `~/.config/work` and ignored here | work machines only |
 
@@ -31,7 +31,7 @@ on work machines, personal everywhere else. Its links replace any left by the ot
 |---|---|---|
 | `~/.claude/settings.json` | `personal/home/.claude/settings.json` | `work/home/.claude/settings.json` |
 | `~/.config/gh/config.yml` | `personal/config/gh/config.yml` | `work/config/gh/config.yml` |
-| aerospace, borders, kanata, linearmouse | `personal/config/<app>/` | (none: personal machines only) |
+| kanata, linearmouse | `personal/config/<app>/` | (none: personal machines only) |
 
 Core files are linked the same way from `home/` (`~/.zshenv`, `~/.claude/CLAUDE.md`).
 `<layer>/home/` mirrors `$HOME` and `<layer>/config/` mirrors `~/.config`.

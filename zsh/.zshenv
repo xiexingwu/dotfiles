@@ -49,3 +49,6 @@ _zsh_user_path
 # After the PATH above, so a layer can put its own dirs in front.
 for _f in ${ZDOTDIR:h}/{personal,work}/zsh/env/*.zsh(N); do source $_f; done
 unset _f
+
+# antidote packages always install to linux-compatible path
+export ANTIDOTE_HOME="$HOME/.cache/antidote"

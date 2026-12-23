@@ -1,7 +1,7 @@
 #!/bin/bash
 # Usage: personal/setup.sh [--check]   (run by scripts/setup.sh on personal machines)
 # Links personal/home/ into $HOME, and the whole-app configs in personal/config/
-# (aerospace, borders, kanata, linearmouse, gh) into ~/.config, where the apps look.
+# (kanata, linearmouse, gh) into ~/.config, where the apps look.
 set -euo pipefail
 cd "$(dirname "$0")"
 config=$(cd .. && pwd)
