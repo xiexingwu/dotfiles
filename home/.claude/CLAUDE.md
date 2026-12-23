@@ -1,1 +1,1 @@
-<!-- Global Claude Code instructions, shared by every machine (linked to ~/.claude/CLAUDE.md). -->
+- If web fetch is unavailable, try web search.
