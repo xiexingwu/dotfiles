@@ -1,0 +1,16 @@
+# Personal git settings, included by ~/.config/git/config.
+[include]
+  path = ../../git/personal-identity
+
+[core]
+  excludesfile = ~/.ignore
+
+# GitHub over SSH: https://github.com/... remotes are fetched and pushed via the
+# `github` host in ~/.ssh/config (key served by Proton Pass), so no token is needed.
+[url "github:"]
+  insteadOf = https://github.com/
+
+# Gists stay on HTTPS, authenticated by gh.
+[credential "https://gist.github.com"]
+  helper =
+  helper = !gh auth git-credential

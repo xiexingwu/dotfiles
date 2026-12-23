@@ -4,6 +4,17 @@ require("navigate")
 require("float")
 require("resize")
 
+-- Layers: run ~/.config/{personal,work}/rex/init.lua, whichever exist.
+do
+  local here = debug.getinfo(1, "S").source:gsub("^@", "")
+  local root = here:match("^(.*)/rex/init%.lua$") or (os.getenv("HOME") .. "/.config")
+  for _, layer in ipairs({ "personal", "work" }) do
+    local init = root .. "/" .. layer .. "/rex/init.lua"
+    local f = io.open(init, "r")
+    if f then f:close(); dofile(init) end
+  end
+end
+
 local directions = { h = "left", j = "down", k = "up", l = "right" }
 
 -- Ctrl+hjkl moves between blocks. In nvim the keys pass through, so nvim moves

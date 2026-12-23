@@ -1,0 +1,5 @@
+# Identity for my personal repos. Included by personal/git/config on personal
+# machines, and by git/config for the personal repos (like these dotfiles) on any machine.
+[user]
+  name = Michael Xie
+  email = michael@fullstackdata.dev

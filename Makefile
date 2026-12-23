@@ -1,11 +1,11 @@
+setup:
+	bash ./scripts/setup.sh
+
+check:
+	bash ./scripts/setup.sh --check
+
 bootstrap:
 	bash ./scripts/bootstrap.sh
 
-check_home:
-	bash ./scripts/check_home.sh
-
-push_home:
-	bash ./scripts/push_home.sh
-
-fetch_home:
-	bash ./scripts/fetch_home.sh
+zk:
+	bash ./scripts/setup_zk.sh

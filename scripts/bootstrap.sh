@@ -1,6 +1,6 @@
 #!/bin/bash
 # Install the tools this config relies on. Safe to re-run: installed tools are skipped.
-#   macOS:  Homebrew + Brewfile
+#   macOS:  Homebrew + Brewfile, then personal/Brewfile and work/Brewfile if present
 #   Fedora: packages-fedora.txt, each tool from dnf, else cargo, else COPR
 # Toolchains (rustup, uv, zvm) use their own installers on both, with PATH edits
 # turned off where the installer allows it: zsh/.zshenv already sets PATH.
@@ -26,6 +26,9 @@ macos() {
   fi
   step "brew bundle"
   brew bundle --file=Brewfile
+  for f in personal/Brewfile work/Brewfile; do
+    [[ -f $f ]] && { step "brew bundle ($f)"; brew bundle --file="$f"; }
+  done
   install_toolchains
 }
 
@@ -64,7 +67,7 @@ fedora() {
 case "$(uname -s)" in
   Darwin) macos ;;
   Linux)
-    if has dnf; then fedora; else echo "only macOS and Fedora are supported" >&2; exit 1; fi ;;
+    if has dnf; then fedora; else echo "only macOS and Fedora are supported (RDE: see work/README.md)" >&2; exit 1; fi ;;
 esac
 
 # Installers that ignore "don't touch PATH" write to files zsh no longer reads.
@@ -74,8 +77,7 @@ done
 
 cat <<'EOF'
 
-Next:
-  make push_home    # ~/.zshenv, git and ssh config, ...
+Next (see README.md):
   install Rex from its website (manual download)
-  open a new terminal: antidote and the zsh plugins install on first start
+  make setup        # link the config and run the layer's setup
 EOF

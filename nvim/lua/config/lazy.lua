@@ -15,16 +15,15 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 
-require("lazy").setup(
-  {
-    spec = {
-      { import = "plugins" },
-    },
+local layers = require("config.layers")
+local spec = { { import = "plugins" } }
+vim.list_extend(spec, layers.plugin_specs())
+
+require("lazy").setup({
+  spec = spec,
+  lockfile = layers.lockfile(),
+  change_detection = {
+    notify = true,
   },
-  {
-    change_detection = {
-      notify = true,
-    },
-  }
-)
+})
 vim.keymap.set("n", "<leader>L", ":Lazy<CR>", { desc = "[L]azy" })

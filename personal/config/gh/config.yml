@@ -1,0 +1,5 @@
+# gh settings for the personal layer, linked to ~/.config/gh/config.yml by personal/setup.sh.
+# Logins live next to it in hosts.yml, which isn't tracked.
+version: "1"
+# Clone protocol, matching personal/git/config.
+git_protocol: ssh

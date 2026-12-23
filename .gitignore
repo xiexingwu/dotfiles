@@ -1,16 +1,17 @@
-# ignore everything in ~/.config by default; opt in per app below
+# ignore everything in ~/.config by default; opt in per app below.
+# work/ (the work repo, cloned in place) stays ignored, and so do the links
+# personal/setup.sh makes for the apps in personal/config/.
 /*
 !/.gitignore
 !/Makefile
 !/Brewfile
 !/packages-fedora.txt
 !/README.md
+!/CLAUDE.md
 !/scripts/
 !/home/
-!/aerospace/
-!/borders/
-!/kanata/
-!/linearmouse/
+!/git/
+!/personal/
 !/nvim/
 !/rex/
 !/starship.toml

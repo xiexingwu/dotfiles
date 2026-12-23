@@ -30,5 +30,9 @@ unset _f
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 
+# Layers: interactive setup from ~/.config/{personal,work}/zsh/rc/, whichever exist.
+for _f in ${ZDOTDIR:h}/{personal,work}/zsh/rc/*.zsh(N); do source $_f; done
+unset _f
+
 # Machine-specific settings and secrets: not tracked.
 [[ -r $ZDOTDIR/local.zsh ]] && source $ZDOTDIR/local.zsh

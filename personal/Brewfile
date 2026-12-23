@@ -1,0 +1,11 @@
+# Personal macOS packages, installed by `make bootstrap` after the core Brewfile.
+
+# macOS desktop
+tap "nikitabobko/tap"
+tap "felixkratz/formulae"
+cask "nikitabobko/tap/aerospace"
+brew "felixkratz/formulae/borders"
+brew "kanata"
+cask "karabiner-elements"
+cask "linearmouse"
+cask "alt-tab"

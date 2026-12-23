@@ -21,6 +21,3 @@ alias lg="lazygit"
 alias v="nvim"
 # zk
 alias s="zk edit -t scratch -m scratch"
-
-# AI
-alias claudej="CLAUDE_CONFIG_DIR=$HOME/.claude-jessie claude"

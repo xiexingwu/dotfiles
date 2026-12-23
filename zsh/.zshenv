@@ -44,3 +44,8 @@ _zsh_user_path() {
   )
 }
 _zsh_user_path
+
+# Layers: environment from ~/.config/{personal,work}/zsh/env/, whichever exist.
+# After the PATH above, so a layer can put its own dirs in front.
+for _f in ${ZDOTDIR:h}/{personal,work}/zsh/env/*.zsh(N); do source $_f; done
+unset _f

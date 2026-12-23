@@ -1,4 +1,5 @@
-# macOS packages for `make bootstrap` (scripts/bootstrap.sh). Fedora: packages-fedora.txt.
+# Core macOS packages for `make bootstrap` (scripts/bootstrap.sh). Fedora: packages-fedora.txt.
+# Layers add their own: personal/Brewfile, work/Brewfile.
 # Toolchains (rustup, uv, zvm) come from their own installers in the bootstrap script.
 
 # Core: the shell and nvim rely on these
@@ -18,13 +19,4 @@ brew "gh"
 brew "zk"
 brew "pnpm@10", link: true # keg-only; link so `pnpm` is on PATH
 
-# macOS desktop
-tap "nikitabobko/tap"
-tap "felixkratz/formulae"
-cask "nikitabobko/tap/aerospace"
-brew "felixkratz/formulae/borders"
-brew "kanata"
-cask "karabiner-elements"
-cask "linearmouse"
-cask "alt-tab"
 cask "claude-code@latest"

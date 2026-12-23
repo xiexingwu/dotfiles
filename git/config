@@ -1,0 +1,42 @@
+# Core git config, shared by every machine. Git reads ~/.config/git/config on its
+# own, before ~/.gitconfig, so ~/.gitconfig can still hold per-machine settings.
+# Identity and machine-specific paths live in the layers included at the bottom.
+
+[core]
+  pager = delta
+
+[alias]
+  ls = status --column -sb
+  ll = log --oneline --graph
+
+  ca = commit --amend
+
+  f = fetch -p
+  pr = pull --rebase
+  co = checkout
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true  # use n and N to move between diff sections
+  dark = true      # or light = true, or omit for auto-detection
+  side-by-side = true
+
+[merge]
+  conflictstyle = zdiff3
+
+# Layers: whichever is checked out. Paths are relative to this file, and git
+# skips includes whose file doesn't exist. Later files override earlier ones.
+[include]
+  path = ../personal/git/config
+  path = ../work/git/config
+
+# Personal repos (these dotfiles included) use the personal identity on every
+# machine, overriding the work layer's.
+[includeIf "hasconfig:remote.*.url:https://github.com/xiexingwu/**"]
+  path = personal-identity
+[includeIf "hasconfig:remote.*.url:github:xiexingwu/**"]
+  path = personal-identity
+[includeIf "hasconfig:remote.*.url:git@github.com:xiexingwu/**"]
+  path = personal-identity
