@@ -3,3 +3,5 @@
 version: "1"
 # Clone protocol, matching personal/git/config.
 git_protocol: ssh
+aliases:
+    co: pr checkout
