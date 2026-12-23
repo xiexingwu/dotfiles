@@ -2,6 +2,7 @@
 # Install the tools this config relies on. Safe to re-run: installed tools are skipped.
 #   macOS:  Homebrew + Brewfile, then personal/Brewfile and work/Brewfile if present
 #   Fedora: packages-fedora.txt, each tool from dnf, else cargo, else COPR
+#   Then personal/bootstrap.sh and work/bootstrap.sh, if present (other distros)
 # Toolchains (rustup, uv, zvm) use their own installers on both, with PATH edits
 # turned off where the installer allows it: zsh/.zshenv already sets PATH.
 set -uo pipefail
@@ -67,11 +68,20 @@ fedora() {
 case "$(uname -s)" in
   Darwin) macos ;;
   Linux)
-    if has dnf; then fedora; else echo "only macOS and Fedora are supported (RDE: see work/README.md)" >&2; exit 1; fi ;;
+    if has dnf; then fedora
+    elif ! [[ -f personal/bootstrap.sh || -f work/bootstrap.sh ]]; then
+      echo "only macOS and Fedora are supported" >&2; exit 1
+    fi ;;
 esac
 
-# Installers that ignore "don't touch PATH" write to files zsh no longer reads.
-for f in ~/.zshrc ~/.zprofile ~/.profile ~/.bash_profile; do
+# Layers: anything else a layer's machines need (e.g. tools on a distro without dnf).
+for f in personal/bootstrap.sh work/bootstrap.sh; do
+  [[ -f $f ]] && { step "$f"; bash "$f"; }
+done
+
+# Installers that ignore "don't touch PATH" may write to these, which zsh no longer
+# reads (ZDOTDIR). Bash files are left alone: bash may still use them (e.g. a handoff to zsh).
+for f in ~/.zshrc ~/.zprofile; do
   [[ -e $f ]] && echo "!! $f exists; zsh reads ~/.config/zsh instead. Move anything needed into zsh/.zshenv, then delete it."
 done
 

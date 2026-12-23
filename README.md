@@ -70,6 +70,7 @@ git's pager is `delta`, so without it paged git commands print an error.
    - macOS: Homebrew, then `Brewfile` and each layer's `Brewfile`.
    - Fedora: the same tools from `packages-fedora.txt`, via dnf, cargo or COPR (needs sudo).
    - Both: the rustup, uv and zvm toolchains, from their own installers.
+   - Then each layer's `bootstrap.sh`, if it has one (e.g. tools for a distro without dnf).
    - Other systems aren't supported. Install the tools in `Brewfile` by hand.
 5. Install Rex from its website (manual download).
 

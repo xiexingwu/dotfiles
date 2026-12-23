@@ -35,4 +35,4 @@ for _f in ${ZDOTDIR:h}/{personal,work}/zsh/rc/*.zsh(N); do source $_f; done
 unset _f
 
 # Machine-specific settings and secrets: not tracked.
-[[ -r $ZDOTDIR/local.zsh ]] && source $ZDOTDIR/local.zsh
+if [[ -r $ZDOTDIR/local.zsh ]]; then source $ZDOTDIR/local.zsh; fi
